@@ -5,6 +5,14 @@ All notable changes to the HLab.TinyURL.Client project will be documented in thi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.2] - 2025-12-13
+
+### Changed
+- Upgraded target framework from .NET 8.0 to .NET 10.0
+  - Main library (`HLab.TinyURL.Client`)
+  - Test project (`HLab.TinyURL.Client.Tests`)
+  - Console examples (`TinyUrlConsoleExample`, `TinyUrlSimpleExample`)
+
 ## [1.0.1] - 2025-10-21
 
 ### Added

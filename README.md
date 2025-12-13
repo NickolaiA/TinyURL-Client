@@ -3,7 +3,7 @@
 
 # HLab.TinyURL.Client
 
-A .NET 8 client library for TinyURL services that allows you to create shortened URLs programmatically using the official TinyURL API.
+A .NET 10 client library for TinyURL services that allows you to create shortened URLs programmatically using the official TinyURL API.
 
 ## Features
 
@@ -814,6 +814,69 @@ dotnet run
 cd examples/ConsoleApp/TinyUrlSimpleExample
 dotnet run
 ```
+
+## Building and Publishing
+
+### For Contributors and Maintainers
+
+#### Building the Library
+
+To build the library in Release mode:
+
+```bash
+dotnet build src/HLab.TinyURL.Client/HLab.TinyURL.Client.csproj --configuration Release
+```
+
+Or use the VS Code task:
+- Press `Ctrl+Shift+P` → `Tasks: Run Task` → `build-library-release`
+
+#### Updating Package Version
+
+Before publishing a new version, update the version number in the `.csproj` file:
+
+1. Open `src/HLab.TinyURL.Client/HLab.TinyURL.Client.csproj`
+2. Update the `<PackageVersion>` property:
+```xml
+<PropertyGroup>
+  <PackageVersion>1.0.3</PackageVersion>
+</PropertyGroup>
+```
+3. Update the `CHANGELOG.md` with the new version and changes
+
+#### Creating NuGet Package
+
+To pack the library into a NuGet package:
+
+```bash
+dotnet pack src/HLab.TinyURL.Client/HLab.TinyURL.Client.csproj --configuration Release --no-build --output artifacts
+```
+
+Or use the VS Code task:
+- Press `Ctrl+Shift+P` → `Tasks: Run Task` → `pack-nuget-release`
+
+The `.nupkg` file will be created in the `artifacts/` directory.
+
+#### Publishing to NuGet.org
+
+To publish the package to NuGet.org:
+
+```bash
+dotnet nuget push artifacts/HLab.TinyURL.Client.<version>.nupkg --api-key YOUR_API_KEY --source https://api.nuget.org/v3/index.json
+```
+
+**Requirements:**
+- You must have a NuGet.org account
+- Generate an API key from https://www.nuget.org/account/apikeys
+- Ensure the API key has "Push new packages and package versions" permission
+
+**Complete Publishing Workflow:**
+
+1. Update package version in `.csproj`
+2. Update `CHANGELOG.md` with release notes
+3. Build the library: `dotnet build --configuration Release`
+4. Create package: `dotnet pack --configuration Release --no-build --output artifacts`
+5. Publish: `dotnet nuget push artifacts/HLab.TinyURL.Client.<version>.nupkg --api-key YOUR_API_KEY --source https://api.nuget.org/v3/index.json`
+6. Commit and tag the release in Git
 
 ## License
 
