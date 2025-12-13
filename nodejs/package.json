@@ -1,0 +1,74 @@
+{
+  "name": "@hlab/tinyurl-client",
+  "version": "1.0.0",
+  "description": "A comprehensive Node.js/TypeScript client library for TinyURL API with full analytics, bulk operations, and URL management",
+  "main": "dist/cjs/index.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "npm run clean && npm run build:cjs && npm run build:esm && npm run build:types",
+    "build:cjs": "tsc --module commonjs --outDir dist/cjs",
+    "build:esm": "tsc --module esnext --outDir dist/esm && node scripts/fix-extensions.js",
+    "build:types": "tsc --declaration --emitDeclarationOnly --outDir dist",
+    "clean": "rimraf dist",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "lint": "eslint src --ext .ts",
+    "lint:fix": "eslint src --ext .ts --fix",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\"",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "keywords": [
+    "tinyurl",
+    "url-shortener",
+    "link-shortener",
+    "analytics",
+    "typescript",
+    "api-client",
+    "url-management",
+    "bulk-operations"
+  ],
+  "author": "HLab",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NickolaiA/TinyURL-Client.git",
+    "directory": "nodejs"
+  },
+  "bugs": {
+    "url": "https://github.com/NickolaiA/TinyURL-Client/issues"
+  },
+  "homepage": "https://github.com/NickolaiA/TinyURL-Client#readme",
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.6.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.8",
+    "@types/node": "^20.9.0",
+    "@typescript-eslint/eslint-plugin": "^6.11.0",
+    "@typescript-eslint/parser": "^6.11.0",
+    "eslint": "^8.54.0",
+    "jest": "^29.7.0",
+    "prettier": "^3.1.0",
+    "rimraf": "^5.0.5",
+    "ts-jest": "^29.1.1",
+    "typescript": "^5.2.2"
+  }
+}
