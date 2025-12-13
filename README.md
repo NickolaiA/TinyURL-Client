@@ -3,7 +3,7 @@
 
 # HLab.TinyURL.Client
 
-A .NET 8 client library for TinyURL services that allows you to create shortened URLs programmatically using the official TinyURL API.
+A .NET 10 client library for TinyURL services that allows you to create shortened URLs programmatically using the official TinyURL API.
 
 ## Features
 
