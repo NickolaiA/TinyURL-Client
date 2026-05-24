@@ -5,6 +5,18 @@ All notable changes to the HLab.TinyURL.Client project will be documented in thi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.3] - 2026-05-24
+
+### Changed
+- Upgraded NuGet dependencies
+  - `coverlet.collector` 6.0.4 → 10.0.1
+  - `Microsoft.NET.Test.Sdk` 18.0.1 → 18.5.1
+
+### Improved
+- Migrated to [Central Package Management](https://learn.microsoft.com/nuget/consume-packages/central-package-management) via `Directory.Packages.props`
+  - All NuGet package versions are now defined in a single root-level file
+  - Individual `.csproj` files no longer specify `Version` on `PackageReference` elements
+
 ## [1.0.2] - 2025-12-13
 
 ### Changed
