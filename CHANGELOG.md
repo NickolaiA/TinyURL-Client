@@ -5,6 +5,18 @@ All notable changes to the HLab.TinyURL.Client project will be documented in thi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.4] - 2026-11-16
+
+### Changed
+- Upgraded test and tooling NuGet dependencies (no impact on library consumers)
+  - `Microsoft.NET.Test.Sdk` 18.5.1 → 18.12.0
+  - `xunit.runner.visualstudio` 3.1.5 → 4.0.1
+  - `coverlet.collector` 10.0.1 → 10.1.1
+  - `Moq` 4.20.72 → 4.21.0
+
+### Fixed
+- Assembly version now matches the package version (switched from `PackageVersion` to `Version`)
+
 ## [1.0.3] - 2026-05-24
 
 ### Changed

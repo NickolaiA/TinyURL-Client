@@ -8,11 +8,14 @@
     <!-- NuGet Package Configuration -->
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <PackageId>HLab.TinyURL.Client</PackageId>
-    <PackageVersion>1.0.3</PackageVersion>
+    <Version>1.0.4</Version>
     <Authors>NickolaiA</Authors>
     <Company>HLab</Company>
     <Product>HLab.TinyURL.Client</Product>
     <Description>A .NET client library for TinyURL services</Description>
+    <PackageReleaseNotes>Version 1.0.4
+- Upgraded test and tooling dependencies (no effect on library consumers): Microsoft.NET.Test.Sdk 18.5.1 → 18.12.0, xunit.runner.visualstudio 3.1.5 → 4.0.1, coverlet.collector 10.0.1 → 10.1.1, Moq 4.20.72 → 4.21.0
+- Packaging fix: assembly version now matches the package version (Version instead of PackageVersion)</PackageReleaseNotes>
     <PackageTags>tinyurl;url;shortener;client;api</PackageTags>
     <PackageProjectUrl>https://github.com/NickolaiA/TinyURL-nuget</PackageProjectUrl>
     <RepositoryUrl>https://github.com/NickolaiA/TinyURL-nuget</RepositoryUrl>
