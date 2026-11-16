@@ -27,9 +27,9 @@ describe('validators', () => {
     });
 
     it('should handle null and undefined', () => {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-argument
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       expect(isValidUrl(null as any)).toBe(false);
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-argument
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       expect(isValidUrl(undefined as any)).toBe(false);
     });
   });

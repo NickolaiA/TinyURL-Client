@@ -57,33 +57,33 @@ export interface TinyURLClientOptions {
 
 /**
  * Comprehensive TinyURL API client with full feature support
- * 
+ *
  * This client provides access to all TinyURL API features including:
  * - URL creation, update, and deletion
  * - Analytics (raw logs, timeline, browser/OS/device, popularity, sources, languages, location)
  * - Bulk operations
  * - Archive management
  * - Custom domains and aliases
- * 
+ *
  * @example
  * ```typescript
  * // With Bearer Token (recommended)
  * const client = new TinyURLClient({
  *   bearerToken: 'your-bearer-token'
  * });
- * 
+ *
  * // With API Key
  * const client = new TinyURLClient({
  *   apiKey: 'your-api-key'
  * });
- * 
+ *
  * // Create a TinyURL
  * const result = await client.createTinyUrl({
  *   url: 'https://www.example.com',
  *   alias: 'mylink',
  *   tags: ['marketing', 'campaign-2024']
  * });
- * 
+ *
  * // Get analytics
  * const analytics = await client.getGeneralAnalytics({
  *   from: '2024-01-01',
@@ -102,14 +102,16 @@ export class TinyURLClient {
   constructor(options: TinyURLClientOptions = {}) {
     const baseURL = options.baseUrl || 'https://api.tinyurl.com';
 
-    this.axios = options.axiosInstance || axios.create({
-      baseURL,
-      timeout: options.timeout || 30000,
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-      },
-    });
+    this.axios =
+      options.axiosInstance ||
+      axios.create({
+        baseURL,
+        timeout: options.timeout || 30000,
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+      });
 
     // Set up authentication
     if (options.bearerToken) {
@@ -157,10 +159,7 @@ export class TinyURLClient {
    * @param alias - TinyURL alias
    * @returns Response with TinyURL details including hits and user information
    */
-  public async getTinyUrl(
-    domain: string,
-    alias: string
-  ): Promise<UrlAliasHitsBillableResponse> {
+  public async getTinyUrl(domain: string, alias: string): Promise<UrlAliasHitsBillableResponse> {
     if (!domain || !alias) {
       throw new Error('Domain and alias are required');
     }
@@ -498,7 +497,9 @@ export class TinyURLClient {
             axiosError.response.status
           );
         }
-        throw new Error(`HTTP request failed: ${axiosError.message}`);
+        throw new Error(`HTTP request failed: ${axiosError.message}`, {
+          cause: error,
+        });
       }
 
       throw error;

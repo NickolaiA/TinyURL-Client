@@ -371,11 +371,7 @@ export interface UrlAliasData extends AliasData, UrlData {}
 /**
  * Combined URL, alias, hits, and billable data
  */
-export interface UrlAliasHitsBillableData
-  extends AliasData,
-    UrlData,
-    HitsData,
-    BillableData {}
+export interface UrlAliasHitsBillableData extends AliasData, UrlData, HitsData, BillableData {}
 
 /**
  * Aliases count data

@@ -17,19 +17,19 @@ export interface TinyUrlSimpleClientOptions {
 
 /**
  * Simple TinyURL client for basic URL shortening without authentication
- * 
+ *
  * This client is designed for quick and simple URL shortening operations.
  * For advanced features like analytics, bulk operations, and authentication,
  * use the TinyURLClient instead.
- * 
+ *
  * @example
  * ```typescript
  * const client = new TinyUrlSimpleClient();
- * 
+ *
  * // Basic shortening
  * const shortUrl = await client.createShortUrl('https://www.example.com');
  * console.log(shortUrl); // https://tinyurl.com/abc123
- * 
+ *
  * // With custom alias
  * const customUrl = await client.createShortUrl('https://www.example.com', 'mylink');
  * console.log(customUrl); // https://tinyurl.com/mylink
@@ -46,30 +46,32 @@ export class TinyUrlSimpleClient {
   constructor(options: TinyUrlSimpleClientOptions = {}) {
     this.baseUrl = options.baseUrl || 'https://tinyurl.com';
 
-    this.axios = options.axiosInstance || axios.create({
-      baseURL: this.baseUrl,
-      timeout: options.timeout || 30000,
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-      },
-    });
+    this.axios =
+      options.axiosInstance ||
+      axios.create({
+        baseURL: this.baseUrl,
+        timeout: options.timeout || 30000,
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+      });
   }
 
   /**
    * Creates a shortened URL
-   * 
+   *
    * @param url - The long URL to shorten (required)
    * @param alias - Optional custom alias (5-30 characters, alphanumeric, hyphens, underscores only)
    * @returns The shortened URL
    * @throws {TinyUrlException} When the API returns an error
    * @throws {Error} When validation fails
-   * 
+   *
    * @example
    * ```typescript
    * // Basic usage
    * const shortUrl = await client.createShortUrl('https://www.example.com');
-   * 
+   *
    * // With custom alias
    * const customUrl = await client.createShortUrl('https://www.example.com', 'mylink');
    * ```
@@ -122,7 +124,9 @@ export class TinyUrlSimpleClient {
             axiosError.response.status
           );
         }
-        throw new Error(`HTTP request failed: ${axiosError.message}`);
+        throw new Error(`HTTP request failed: ${axiosError.message}`, {
+          cause: error,
+        });
       }
 
       throw error;

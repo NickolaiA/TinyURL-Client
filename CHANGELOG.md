@@ -5,6 +5,50 @@ All notable changes to the HLab.TinyURL.Client project will be documented in thi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+All changes in this section affect the Node.js client (`nodejs/`, `@hlab/tinyurl-client`).
+
+### Security
+- Resolved all actionable `npm audit` vulnerabilities in the four Node.js projects
+  - Library: 26 → 5 findings; the remaining 5 are low-severity, dev-only `deepmerge`
+    advisories with **no upstream patch available** (not shipped to package consumers)
+  - All three examples: 0 vulnerabilities
+  - Library runtime dependency (`axios`) is vulnerability-free
+  - Added scoped `overrides` forcing patched transitive versions:
+    `minimatch` ≥ 11.0.8 (DoS via globparts amplification) and `glob` ≥ 14.0.6
+    (AbortSignal cancellation bypass) in dev/test toolchains only
+
+### Changed
+- **Upgraded to TypeScript 7** (library `6.0.3` → `7.0.2`, examples `5.9.3` → `7.0.2`)
+  and modernized `tsconfig.json` (removed the `baseUrl` and `moduleResolution: "node"`
+  options that TypeScript 7 removes)
+- Replaced `ts-jest` with `@swc/jest` for test transpilation (`ts-jest` does not support
+  TypeScript 7); type-checking is performed by `tsc` via `npm run build` and the new
+  `npm run typecheck` script; test runs are ~5× faster
+- Adopted the [TypeScript 7 side-by-side setup](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6.0)
+  so ESLint keeps working: `typescript` now installs Microsoft's `@typescript/typescript6`
+  compatibility package (TypeScript 6 compiler API required by `typescript-eslint`,
+  see [typescript-eslint#10940](https://github.com/typescript-eslint/typescript-eslint/issues/10940)),
+  while `@typescript/native` installs TypeScript 7 and remains the `tsc` binary
+- Upgraded remaining npm dependencies (library: `jest` 29 → 30, `@types/jest` 30,
+  `@types/node` 26, `globals`, `prettier`; examples: `@types/node` 26)
+- Examples now run with `tsx` instead of `ts-node`/`ts-node-dev` (TypeScript 7 compatible)
+- Added dedicated `tsconfig.json` files for each example (they previously inherited the
+  library's compiler configuration)
+- Formatted all library sources with Prettier (`npm run format:check` now passes)
+
+### Fixed
+- **ESM consumers**: `import { … } from '@hlab/tinyurl-client'` no longer fails at
+  runtime; the ESM build now rewrites directory barrel imports (e.g. `./clients`) to
+  fully-specified paths (`./clients/index.js`) and pins module types via scoped
+  `package.json` files in `dist/cjs`/`dist/esm`
+- Wrapped HTTP errors in `TinyURLClient` and `TinyUrlSimpleClient` now attach the
+  original error via `Error.cause`, preserving the original stack/message
+- Published package no longer includes test files in `dist/` (113 → 95 files);
+  test sources are still type-checked via the new `npm run typecheck` script, which
+  `prepublishOnly` runs alongside build and tests
+
 ## [1.0.4] - 2026-11-16
 
 ### Changed

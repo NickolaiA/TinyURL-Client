@@ -1,6 +1,6 @@
 /**
  * Custom error class for TinyURL API errors
- * 
+ *
  * @example
  * ```typescript
  * try {
